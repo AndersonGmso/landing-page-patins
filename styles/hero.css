@@ -1,4 +1,9 @@
 .hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+
   max-width: 80rem;
   width: 100%;
   padding: 2.5rem 2rem;
@@ -28,7 +33,7 @@
   h1 span {
     display: block;
 
-    animation: slideUp-desktop 6s infinite;
+    animation: slideUp-desktop 6s 2.5s infinite;
   }
   
   /* buttons */
@@ -71,6 +76,75 @@
       ;
     }
   }
+
+  /* image animation */
+  & > div:nth-child(2) {
+    display: block;
+    width: 100%;
+    max-width: 30.5rem;
+    height: 30.5rem;
+    
+    & .content {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    & img {
+      position: absolute;
+      width: 100%;
+    }
+
+    & img[src*="ellipse"] {
+      width: 94%;
+      top: 3%;
+      left: 3%;
+
+      transform: translateX(200%);
+      animation: slideIn 3s 200ms ease forwards;
+    }
+
+    & img[src*= "patins"] {
+      z-index: 1;
+
+      transform: translateX(200%);
+      animation: slideIn 3s ease forwards;
+    }
+
+    & img[src*= "stars-1"] {
+      max-width: 5.5rem;
+      top: 30%;
+      z-index: 0;
+
+      opacity: 0;
+      transform: translateX(400%);
+      animation: slideIn 2s 800ms ease both, appear 100ms 800ms both;
+    }
+
+    & img[src*= "stars-2"] {
+      max-width: 2.5rem;
+      right: 0;
+      bottom: 35%;
+
+      transform: translateX(400%);
+      animation: slideIn 2.2s 800ms ease both;
+    }
+  }
+}
+
+@keyframes slideIn {
+  50% {
+    transform: translateX(-20px);;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp-desktop {
@@ -106,7 +180,10 @@
 
 @media (width <=50em) {
   .hero {
+    flex-direction: column-reverse;
     padding: 1rem 1.5rem;
+
+    
 
     & h1 div {
       height: 2.5rem;
@@ -121,19 +198,21 @@
       flex-direction: column-reverse;
       max-width: 17.75rem;
       gap: 1.5rem;
-      margin-top: 3rem;
-
-      & .button {
-        gap: .75rem;
-
-        &.buy {
-          padding: 1.5rem 3rem;
-        }
-
-        &.play span {
-          padding: 1.5rem;
-        }
-      }
     }
+
+    & > div:nth-child(2) {
+      margin-bottom: 2rem;
+      max-width: 19.5rem;
+      height: 19.5rem;
+
+      & img[src*= "stars-1"] {
+        max-width: 3.5rem;
+      }
+
+      & img[src*= "stars-2"] {
+        max-width: 1.6rem;
+        transform: translateX(460%);
+      }
+  }
   }
 }
