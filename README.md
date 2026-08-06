@@ -23,7 +23,6 @@
 <ul>
 <li>HTML Semântico</li>
 <li>CSS Avançado</li>
-<li>JavaScript Intermediário</li>
 <li>Responsividade</li>
 <li>Media Queries</li>
 <li>CSS Animations</li>
